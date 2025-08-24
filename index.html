@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>CRUD</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- main style -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- media style -->
+    <link rel="stylesheet" href="css/media.css" />
+</head>
+
+<body>
+
+    <section class="bg-info w-75 mx-auto p-3 rounded-3">
+        <h2 class="text-center">Crud Operations</h2>
+
+
+        <div class="form-floating mb-3">
+            <input oninput="validateName()" type="text" class="form-control" id="productName" placeholder="">
+            <label for="productName">Product Name</label>
+            <p id="name-alertmsg" class="alert alert-danger d-none my-1">Name should start with Capital letter and minimum characters 3, maximum characters 20</p>
+        </div>
+        <div class="form-floating mb-3">
+            <input oninput="validatePrice()" type="number" class="form-control" id="productPrice" placeholder="">
+            <label for="productPrice">Product Price</label>
+            <p id="price-alertmsg" class="alert alert-danger d-none my-1">Price should be Numbers only!!</p>
+        </div>
+        <div class="form-floating mb-3  ">
+            <input oninput="validateCategory()" type="text" class="form-control" id="productCategory" placeholder="">
+            <label for="productCategory">Product Category</label>
+            <p id="category-alertmsg" class="alert alert-danger d-none my-1">Category should start with Capital letter and minimum characters 3, maximum characters 20</p>
+        </div>
+        <div class="form-floating mb-3">
+            <textarea oninput="validateDescription()" style="height: 100px;" class="form-control" id="productDescription" placeholder=""></textarea>
+            <label for="productDescription">Product Description</label>
+            <p id="description-alertmsg" class="alert alert-danger d-none my-1">Description should not be less than 5 characters</p>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="file" class="form-control" id="productImage" placeholder="">
+            <label for="productImage">Product Image</label>
+            
+        </div>
+
+        <button onclick="addProduct()" class="btn btn-primary">Add Product</button>
+    </section>
+
+
+
+    <section class="my-5">
+        <div class="container">
+
+            <input id="productSearch" oninput="searchProducts()" type="search" class="form-control w-50 mx-auto my-3" placeholder="Search...">
+
+            <div id="rowData" class="row g-3">
+
+                
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- bootstrap js -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!-- main js -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
